@@ -8,6 +8,13 @@
         children: Snippet;
     }
 
+    const {
+        disabled,
+        style,
+        onclick,
+        children
+    } : Props = $props();
+
     // TODO
     // write the missing code to:
     // 1. accept props
@@ -17,7 +24,9 @@
 
 </script>
 
-
+<button {disabled} {style} {onclick}>
+    {@render children()}
+</button>
 
 <style>
     button {

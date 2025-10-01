@@ -9,15 +9,26 @@
         onChange: () => void;
     }
 
+    let {todo = $bindable(), onDelete, onChange}: Props = $props();
+
     // TODO accept props
 </script>
 
 <!-- TODO apply a transition to todoItem: fly, fade, blur, scale, slide -->
-<div class="todoItem" >
+<div class="todoItem" transition:fly={{duration: 300, x:-50}}>
     <!-- TODO make a checkbox -->
-
+    <input type="checkbox" bind:checked={todo.done}/>
 
     <!-- TODO make a div for the todo title, toggle done class -->
+     <div class:done={todo.done}>
+        {todo.title}
+     </div>
+
+    <Button onclick={()=>{
+        onDelete();
+    }}>
+        🗑
+    </Button>
 
     <!-- TODO make a delete button here, here's a trash emoji btw: 🗑️ -->
 

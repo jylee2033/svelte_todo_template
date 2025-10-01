@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { BlockReason } from 'firebase/ai';
+
     interface Props {
         value?: string;
         placeholder?: string;
@@ -6,12 +8,19 @@
         style?: string;
     }
 
+    let { value = $bindable(), placeholder, label, style } : Props = $props();
+
     // TODO
     // 1. accept the above props
     // 2. make value bindable
 </script>
 
 <div id="inputHolder" {style}>
+    {#if label}
+        <label> {label} </label>
+    {/if}
+    <input bind:value={value} type="text" {placeholder}/>
+
     <!-- TODO make a label here -->
     <!-- TODO make a text input, remember to bind the value -->
 </div>
